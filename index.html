@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160817">
+<title>Lei Justine Laylay | Information Systems Portfolio</title>
+<meta name="description" content="Personal portfolio of Lei Justine Laylay, BS Information Systems student at Lyceum of Southern Luzon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Website-only background: the dancing Aha video (muted, looping) -->
+<video id="stageVideo" class="stage-video" muted loop playsinline preload="metadata" aria-hidden="true">
+  <source src="media/aha-dance.mp4" type="video/mp4">
+</video>
+<div class="stage-tint" aria-hidden="true"></div>
+
+<!-- STEP 1: start screen. The click here is what lets the intro video and music play with sound. -->
+<div class="gate" id="gate">
+  <div class="gate-bg" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="floor"></div>
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+    <div class="suits"><i style="--l:6%;--d:0s;--s:46px;--w:16s">♠</i><i style="--l:15%;--d:5s;--s:30px;--w:13s">♥</i><i style="--l:26%;--d:2s;--s:56px;--w:19s">♦</i><i style="--l:38%;--d:8s;--s:34px;--w:14s">♣</i><i style="--l:52%;--d:3s;--s:48px;--w:17s">♥</i><i style="--l:63%;--d:10s;--s:32px;--w:12s">♠</i><i style="--l:74%;--d:1s;--s:58px;--w:20s">♦</i><i style="--l:84%;--d:6s;--s:38px;--w:15s">♣</i><i style="--l:93%;--d:4s;--s:44px;--w:18s">♥</i><i style="--l:46%;--d:12s;--s:28px;--w:11s">★</i><i style="--l:10%;--d:9s;--s:36px;--w:14s">★</i><i style="--l:80%;--d:11s;--s:30px;--w:13s">★</i></div>
+    <canvas id="gateFx"></canvas>
+    <div class="vignette"></div>
+  </div>
+  <div class="gate-inner">
+    <span class="gate-kicker">LEI JUSTINE LAYLAY · INFORMATION SYSTEMS</span>
+    <button class="start-btn" id="startBtn" type="button" aria-label="Start">
+      <span class="ring"></span><span class="ring r2"></span>
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+    </button>
+    <strong class="gate-title">CLICK TO START</strong>
+  </div>
+</div>
+
+<!-- STEP 2: intro video (full screen). Site loads when it ends or is skipped. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <video id="introVideo" playsinline preload="auto">
+    <source src="media/intro.mp4" type="video/mp4">
+  </video>
+  <button class="skip" id="skipBtn" type="button">Skip ▸▸</button>
+</div>
+
+<!-- STEP 3: the website -->
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="iris" id="iris" aria-hidden="true"><b>♠</b></div>
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="container navwrap">
+    <a class="brand" href="#home">MY<span>.</span>PORTFOLIO</a>
+    <button class="menu" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home"><i>♠</i>Home</a><a href="#about"><i>♥</i>About &amp; Education</a><a href="#skills"><i>♦</i>Skills</a><a href="#experience"><i>♣</i>Experience &amp; Awards</a><a href="#projects"><i>★</i>Projects</a><a href="#contact"><i>✉</i>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="container hero" id="home">
+    <div class="hero-text">
+      <div class="eyebrow">Information Systems Student</div>
+      <h1>Hello, I'm <span>Lei Justine Laylay.</span></h1>
+      <p>An Information Systems student interested in technology, programming, and database management. I enjoy learning new technical skills and exploring how technology can solve problems.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn secondary" href="#contact">Contact Me</a>
+        <a class="btn secondary" href="resume/Lei-Justine-Laylay-Resume.pdf" download="Lei-Justine-Laylay-Resume.pdf">Download Resume</a>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="avatar"><img src="profile.jpg" alt="Lei Justine Laylay"></div>
+      <h3>Lei Justine Laylay</h3>
+      <small>BS Information Systems Student</small>
+      <small>Lyceum of Southern Luzon</small>
+    </div>
+  </section>
+
+
+  <div class="container duo" id="about">
+    <section class="card panel" id="about-me">
+      <div class="eyebrow">Get to know me</div>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <p class="lead">An aspiring technology professional building a foundation in programming, web development, and database systems.</p>
+      <h3>Personal Profile</h3>
+      <p>I am currently pursuing a Bachelor of Science in Information Systems at Lyceum of Southern Luzon. I am interested in developing my technical knowledge, improving my problem-solving skills, and gaining practical experience through projects and collaboration.</p>
+    </section>
+
+    <section class="card panel" id="education">
+      <div class="eyebrow">Academic background</div>
+      <h2 class="section-title">My <span>Education</span></h2>
+      <div class="timeline">
+        <div class="entry"><h3>Lyceum of Southern Luzon</h3><div class="sub">Bachelor of Science in Information Systems · Currently enrolled</div></div>
+        <div class="entry"><h3>Lyceum of Southern Luzon</h3><div class="sub">Senior High School Graduate · With Honors</div></div>
+        <div class="entry"><h3>Balayan National High School</h3><div class="sub">Junior High School Graduate · With Honors</div></div>
+        <div class="entry"><h3>Caloocan Elementary School</h3><div class="sub">Elementary Graduate · With Honors</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="container block" id="skills">
+    <div class="eyebrow">What I can do</div>
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="card lang-card">
+      <h3>Language Skills</h3>
+      <div class="logos">
+        <figure class="logo-tile"><div class="logo-img"><img src="img/html5.png" alt="HTML5 logo"></div><figcaption>HTML</figcaption></figure>
+        <figure class="logo-tile"><div class="logo-img"><img src="img/css3.png" alt="CSS3 logo"></div><figcaption>CSS</figcaption></figure>
+        <figure class="logo-tile"><div class="logo-img"><img src="img/javascript.jpg" alt="JavaScript logo"></div><figcaption>JavaScript</figcaption></figure>
+        <figure class="logo-tile"><div class="logo-img"><img src="img/cpp.png" alt="C++ logo"></div><figcaption>C++</figcaption></figure>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Database</h3><div class="taglist"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Database Fundamentals</span></div></div>
+      <div class="card"><h3>Professional Skills</h3><div class="taglist"><span class="tag">Problem-solving</span><span class="tag">Teamwork</span><span class="tag">Basic Web Development</span></div></div>
+    </div>
+  </section>
+
+  <div class="container duo" id="experience">
+    <section class="card panel" id="work">
+      <div class="eyebrow">Practical experience</div>
+      <h2 class="section-title">Work <span>Experience</span></h2>
+      <div class="project-kicker">Senior High School</div>
+      <h3>JK Mega Printing</h3>
+      <p class="role">Work Immersion Trainee</p>
+      <ul>
+        <li>Assisted with tarpaulin pricing.</li>
+        <li>Helped process customer orders.</li>
+        <li>Assisted with business card orders.</li>
+        <li>Helped with sticker-related tasks.</li>
+        <li>Gained exposure to daily printing business operations.</li>
+      </ul>
+    </section>
+
+    <section class="card panel" id="achievements">
+      <div class="eyebrow">Milestones</div>
+      <h2 class="section-title">Academic <span>Achievements</span></h2>
+      <ul class="stars">
+        <li>With Honors — Elementary School</li>
+        <li>With Honors — Junior High School</li>
+        <li>With Honors — Senior High School</li>
+        <li>Best Research — Senior High School</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="container block" id="projects">
+    <div class="eyebrow">What I've worked on</div>
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="grid three">
+      <article class="card project-card"><div class="project-kicker">Web Development · Senior High School</div><h3>Lyceum of Southern Luzon School Website</h3><p>One of my biggest web development projects: a school website concept for Lyceum of Southern Luzon, built to present school information through a structured and responsive interface.</p><div class="taglist"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+      <article class="card project-card"><div class="project-kicker">Programming · Story Game</div><h3>Interactive Story Game</h3><p>A programming project built around a story-driven game experience, combining narrative choices with interactive logic.</p><div class="taglist"><span class="tag">Programming</span><span class="tag">Game Logic</span></div></article>
+      <article class="card project-card"><div class="project-kicker">Web Development · Research</div><h3>Research Website</h3><p>A website created to support and present our senior high school research project, organizing its information into an accessible web format.</p><div class="taglist"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Research</span></div></article>
+    </div>
+  </section>
+
+  <section class="container block" id="contact">
+    <div class="card contact-card">
+      <div>
+        <div class="eyebrow">Let's connect</div>
+        <h2 class="section-title">Contact <span>Me</span></h2>
+        <p class="lead">Feel free to contact me for academic, professional, or project-related inquiries.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn" href="tel:09692263206">📞 09692263206</a>
+        <a class="btn secondary" href="mailto:Leijustine39@gmail.com">✉ Leijustine39@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container">© <span id="year"></span> Lei Justine Laylay · Built with HTML, CSS &amp; JavaScript</div></footer>
+
+<!-- Music dock -->
+<section class="music" id="music" aria-label="Music player">
+  <div class="vinyl" id="vinylDisc" aria-hidden="true"><span></span></div>
+  <div class="track-info">
+    <strong id="trackTitle">Ex Nihilo — MIREI x HOYO-MiX</strong>
+    <small id="trackStatus">Ready</small>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <button class="play" id="playBtn" type="button" aria-label="Play music">▶</button>
+  <button id="repeatBtn" type="button" title="Repeat track" aria-label="Repeat track" aria-pressed="false">↻</button>
+  <input id="volume" type="range" min="0" max="1" step=".01" value=".7" aria-label="Volume">
+  <audio id="audio" preload="auto" src="music/ex-nihilo.m4a"></audio>
+</section>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
